@@ -1,0 +1,34 @@
+name: Lint
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  PHP_DIR: '.'
+
+jobs:
+  php:
+    name: PHP syntax + SQL quote guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Lint PHP files
+        run: |
+          find "${PHP_DIR}" -type f -name '*.php' -not -path '*/vendor/*' -print0 \
+            | xargs -0 -n1 php -l
+
+      - name: Guard SQL comments in quoted PHP strings
+        run: |
+          if grep -rnE '^[[:space:]]*--.*"' --include='*.php' "${PHP_DIR}"; then
+            echo "::error::Double quote found inside an SQL '--' comment."
+            exit 1
+          fi

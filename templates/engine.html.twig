@@ -1,0 +1,36 @@
+{#
+ # Container - GLPI Plugin
+ # SPDX-License-Identifier: GPL-3.0-or-later
+ #
+ # Container engine details (front/engine.form.php). Read-only. Containers are in the "Containers" tab.
+ # Variables: item, computer_name, computer_url, nb_containers. No inline script.
+ #}
+
+{% import '@container/macros.html.twig' as ct %}
+
+<div class="card m-2">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-brand-docker me-2"></i>{{ item.fields['name'] }}</h3>
+   </div>
+   <div class="card-body">
+      {% if item.fields['is_deleted'] %}
+         <div class="alert alert-warning">{{ __('This container engine is in the trashbin.', 'container') }}</div>
+      {% endif %}
+      <dl class="row mb-0">
+         <dt class="col-sm-3">{{ __('Engine', 'container') }}</dt>
+         <dd class="col-sm-9">{{ ct.text(item.fields['engine_type']) }}</dd>
+
+         <dt class="col-sm-3">{{ __('Host', 'container') }}</dt>
+         <dd class="col-sm-9">{{ ct.link(computer_name, computer_url) }}</dd>
+
+         <dt class="col-sm-3">{{ _n('Container', 'Containers', 2, 'container') }}</dt>
+         <dd class="col-sm-9">{{ nb_containers }}</dd>
+
+         <dt class="col-sm-3">{{ __('Last seen in inventory', 'container') }}</dt>
+         <dd class="col-sm-9">{{ ct.text(item.fields['date_last_seen']) }}</dd>
+
+         <dt class="col-sm-3">{{ __('Creation date') }}</dt>
+         <dd class="col-sm-9">{{ ct.text(item.fields['date_creation']) }}</dd>
+      </dl>
+   </div>
+</div>

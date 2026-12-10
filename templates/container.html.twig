@@ -1,0 +1,38 @@
+{#
+ # Container - GLPI Plugin
+ # SPDX-License-Identifier: GPL-3.0-or-later
+ #
+ # Container details (front/container.form.php). Read-only: rows come from the inventory synchronization.
+ # Variables: item, engine_name, engine_url, computer_name, computer_url. No inline script.
+ #}
+
+{% import '@container/macros.html.twig' as ct %}
+
+<div class="card m-2">
+   <div class="card-header">
+      <h3 class="card-title"><i class="ti ti-box me-2"></i>{{ item.fields['name'] }}</h3>
+      <div class="card-actions">{{ ct.status(item.fields['status']) }}</div>
+   </div>
+   <div class="card-body">
+      {% if item.fields['is_deleted'] %}
+         <div class="alert alert-warning">{{ __('This container is in the trashbin: it was not reported by the last inventory of its host.', 'container') }}</div>
+      {% endif %}
+      <dl class="row mb-0">
+
+         <dt class="col-sm-3">{{ __('Container ID', 'container') }}</dt>
+         <dd class="col-sm-9"><code>{{ ct.text(item.fields['container_uid']) }}</code></dd>
+
+         <dt class="col-sm-3">{{ _n('Container engine', 'Container engines', 1, 'container') }}</dt>
+         <dd class="col-sm-9">{{ ct.link(engine_name, engine_url) }}</dd>
+
+         <dt class="col-sm-3">{{ __('Host', 'container') }}</dt>
+         <dd class="col-sm-9">{{ ct.link(computer_name, computer_url) }}</dd>
+
+         <dt class="col-sm-3">{{ __('Last seen in inventory', 'container') }}</dt>
+         <dd class="col-sm-9">{{ ct.text(item.fields['date_last_seen']) }}</dd>
+
+         <dt class="col-sm-3">{{ __('Creation date') }}</dt>
+         <dd class="col-sm-9">{{ ct.text(item.fields['date_creation']) }}</dd>
+      </dl>
+   </div>
+</div>

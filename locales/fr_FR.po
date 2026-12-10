@@ -1,0 +1,54 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: container 0.2.0\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Container"
+msgid_plural "Containers"
+msgstr[0] "Conteneur"
+msgstr[1] "Conteneurs"
+
+msgid "Container engine"
+msgid_plural "Container engines"
+msgstr[0] "Moteur de conteneurs"
+msgstr[1] "Moteurs de conteneurs"
+
+msgid "Containers and container engines"
+msgstr "Conteneurs et moteurs de conteneurs"
+
+msgid "Container synchronization"
+msgstr "Synchronisation des conteneurs"
+
+msgid "Mirror Docker containers from the inventory into Container assets"
+msgstr "Reporter les conteneurs Docker de l'inventaire dans les actifs Conteneur"
+
+msgid "Maximum share of known containers moved to the trashbin in one run (%)"
+msgstr "Part maximale des conteneurs connus mis à la corbeille en une exécution (%)"
+
+msgid "Host"
+msgstr "Hôte"
+
+msgid "Engine"
+msgstr "Moteur"
+
+msgid "Container ID"
+msgstr "ID du conteneur"
+
+msgid "Last seen in inventory"
+msgstr "Dernière présence dans l'inventaire"
+
+msgid "Unknown"
+msgstr "Inconnu"
+
+msgid "No container is known for this item."
+msgstr "Aucun conteneur connu pour cet élément."
+
+msgid "This container is in the trashbin: it was not reported by the last inventory of its host."
+msgstr "Ce conteneur est dans la corbeille : il n'a pas été remonté par le dernier inventaire de son hôte."
+
+msgid "This container engine is in the trashbin."
+msgstr "Ce moteur de conteneurs est dans la corbeille."

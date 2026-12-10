@@ -1,0 +1,34 @@
+{#
+ # Container - GLPI Plugin
+ # SPDX-License-Identifier: GPL-3.0-or-later
+ #
+ # Shared display macros. Values are auto-escaped by Twig.
+ #}
+
+{% macro text(value) %}
+   {%- if value is null or value is same as('') -%}
+      <span class="text-secondary">&mdash;</span>
+   {%- else -%}
+      {{ value }}
+   {%- endif -%}
+{% endmacro %}
+
+{% macro link(label, url) %}
+   {%- if label is null or label is same as('') -%}
+      <span class="text-secondary">&mdash;</span>
+   {%- elseif url -%}
+      <a href="{{ url }}">{{ label }}</a>
+   {%- else -%}
+      {{ label }}
+   {%- endif -%}
+{% endmacro %}
+
+{% macro status(value) %}
+   {%- if value is null or value is same as('') -%}
+      <span class="badge bg-secondary-lt">{{ __('Unknown', 'container') }}</span>
+   {%- elseif value|lower == 'running' -%}
+      <span class="badge bg-green-lt"><i class="ti ti-player-play me-1"></i>{{ value }}</span>
+   {%- else -%}
+      <span class="badge bg-secondary-lt"><i class="ti ti-player-stop me-1"></i>{{ value }}</span>
+   {%- endif -%}
+{% endmacro %}

@@ -1,0 +1,25 @@
+# Composer
+/vendor/
+/composer.lock
+
+# IDE / editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# OneDrive sync conflict files
+*-LITO-*
+*-conflict*
+
+# Build artifacts
+/.build/
+/dist/
+/build/
+*.tar.bz2
+*.tar.gz
+*.zip

@@ -1,0 +1,50 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Container"
+msgid_plural "Containers"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Container engine"
+msgid_plural "Container engines"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Containers and container engines"
+msgstr ""
+
+msgid "Container synchronization"
+msgstr ""
+
+msgid "Mirror Docker containers from the inventory into Container assets"
+msgstr ""
+
+msgid "Maximum share of known containers moved to the trashbin in one run (%)"
+msgstr ""
+
+msgid "Host"
+msgstr ""
+
+msgid "Engine"
+msgstr ""
+
+msgid "Container ID"
+msgstr ""
+
+msgid "Last seen in inventory"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "No container is known for this item."
+msgstr ""
+
+msgid "This container is in the trashbin: it was not reported by the last inventory of its host."
+msgstr ""
+
+msgid "This container engine is in the trashbin."
+msgstr ""

@@ -1,0 +1,21 @@
+{
+    "name": "bacus99/glpi-container",
+    "description": "Container Engine and Container inventory for GLPI, linked to existing virtual machines.",
+    "type": "glpi-plugin",
+    "license": "GPL-3.0-or-later",
+    "homepage": "https://github.com/bacus99/GLPI_Container",
+    "authors": [
+        {
+            "name": "Christian Bernard",
+            "homepage": "https://github.com/bacus99"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "GlpiPlugin\\Container\\": "src/"
+        }
+    }
+}

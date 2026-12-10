@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+   <name>Container</name>
+   <key>container</key>
+   <state>beta</state>
+
+   <logo>https://raw.githubusercontent.com/bacus99/GLPI_Container/master/logo.svg</logo>
+
+   <description>
+      <short>
+         <en><![CDATA[Container Engine and Container inventory for GLPI, linked to existing virtual machines.]]></en>
+         <fr><![CDATA[Inventaire des moteurs de conteneurs et des conteneurs pour GLPI, liés aux machines virtuelles existantes.]]></fr>
+      </short>
+      <long>
+         <en><![CDATA[
+Docker containers reported by GLPI-Agent become independent Container assets, grouped under a Container engine linked to their host computer, instead of extra Computers. An import rule stops GLPI from creating a Computer per container, and an automatic action mirrors the inventory into the new assets (trashbin and automatic restore for containers that disappear and come back).
+         ]]></en>
+         <fr><![CDATA[
+Les conteneurs Docker remontés par GLPI-Agent deviennent des actifs Conteneur indépendants, regroupés sous un Moteur de conteneurs lié à leur ordinateur hôte, au lieu d'ordinateurs supplémentaires. Une règle d'import empêche GLPI de créer un ordinateur par conteneur, et une action automatique reporte l'inventaire dans les nouveaux actifs (corbeille et restauration automatique des conteneurs qui disparaissent puis reviennent).
+         ]]></fr>
+      </long>
+   </description>
+
+   <homepage>https://github.com/bacus99/GLPI_Container</homepage>
+   <download>https://github.com/bacus99/GLPI_Container/releases</download>
+   <issues>https://github.com/bacus99/GLPI_Container/issues</issues>
+   <readme>https://github.com/bacus99/GLPI_Container/blob/master/README.md</readme>
+   <changelog>https://github.com/bacus99/GLPI_Container/blob/master/CHANGELOG.md</changelog>
+
+   <authors>
+      <author>Christian Bernard</author>
+   </authors>
+
+   <versions>
+      <version>
+         <num>0.2.0</num>
+         <compatibility>~11.0.0</compatibility>
+         <download_url>https://github.com/bacus99/GLPI_Container/releases/download/0.2.0/glpi-container-0.2.0.tar.bz2</download_url>
+      </version>
+      <version>
+         <num>0.1.0</num>
+         <compatibility>~11.0.0</compatibility>
+         <download_url>https://github.com/bacus99/GLPI_Container/releases/download/0.1.0/glpi-container-0.1.0.tar.bz2</download_url>
+      </version>
+   </versions>
+
+   <langs>
+      <lang>en_GB</lang>
+      <lang>fr_FR</lang>
+   </langs>
+
+   <license>GPL-3.0-or-later</license>
+   <category>inventory</category>
+
+   <tags>
+      <en>
+         <tag>containers</tag>
+         <tag>CMDB</tag>
+         <tag>docker</tag>
+      </en>
+      <fr>
+         <tag>conteneurs</tag>
+         <tag>CMDB</tag>
+         <tag>docker</tag>
+      </fr>
+   </tags>
+
+   <screenshots>
+   </screenshots>
+</root>
