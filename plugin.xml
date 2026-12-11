@@ -4,7 +4,7 @@
    <key>container</key>
    <state>beta</state>
 
-   <logo>https://raw.githubusercontent.com/bacus99/GLPI_Container/master/logo.svg</logo>
+   <logo>https://raw.githubusercontent.com/bacus99/container/master/logo.svg</logo>
 
    <description>
       <short>
@@ -21,11 +21,11 @@ Les conteneurs Docker remontés par GLPI-Agent deviennent des actifs Conteneur i
       </long>
    </description>
 
-   <homepage>https://github.com/bacus99/GLPI_Container</homepage>
-   <download>https://github.com/bacus99/GLPI_Container/releases</download>
-   <issues>https://github.com/bacus99/GLPI_Container/issues</issues>
-   <readme>https://github.com/bacus99/GLPI_Container/blob/master/README.md</readme>
-   <changelog>https://github.com/bacus99/GLPI_Container/blob/master/CHANGELOG.md</changelog>
+   <homepage>https://github.com/bacus99/container</homepage>
+   <download>https://github.com/bacus99/container/releases</download>
+   <issues>https://github.com/bacus99/container/issues</issues>
+   <readme>https://github.com/bacus99/container/blob/master/README.md</readme>
+   <changelog>https://github.com/bacus99/container/blob/master/CHANGELOG.md</changelog>
 
    <authors>
       <author>Christian Bernard</author>
@@ -34,13 +34,13 @@ Les conteneurs Docker remontés par GLPI-Agent deviennent des actifs Conteneur i
    <versions>
       <version>
          <num>0.2.0</num>
-         <compatibility>~11.0.0</compatibility>
-         <download_url>https://github.com/bacus99/GLPI_Container/releases/download/0.2.0/glpi-container-0.2.0.tar.bz2</download_url>
+         <compatibility>~11.0.6+</compatibility>
+         <download_url>https://github.com/bacus99/container/archive/refs/tags/0.2.zip</download_url>
       </version>
       <version>
          <num>0.1.0</num>
          <compatibility>~11.0.0</compatibility>
-         <download_url>https://github.com/bacus99/GLPI_Container/releases/download/0.1.0/glpi-container-0.1.0.tar.bz2</download_url>
+         <download_url>https://github.com/bacus99/container/releases/download/0.1.0/glpi-container-0.1.0.tar.bz2</download_url>
       </version>
    </versions>
 
