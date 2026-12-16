@@ -35,7 +35,7 @@ Les conteneurs Docker remontés par GLPI-Agent deviennent des actifs Conteneur i
       <version>
          <num>0.2.0</num>
          <compatibility>~11.0.6</compatibility>
-         <download_url>https://github.com/bacus99/container/archive/refs/tags/0.2.0.tar.gz</download_url>
+         <download_url>https://github.com/bacus99/container/releases/download/0.2.0/glpi-container-0.2.0.tar.bz2</download_url>
       </version>
    </versions>
 
