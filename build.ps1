@@ -61,14 +61,37 @@ if ($LASTEXITCODE -ge 8) {
     throw "robocopy failed with code $LASTEXITCODE"
 }
 
-Push-Location $work
-try {
-    & tar -cjf $out $plugin
-    if ($LASTEXITCODE -ne 0) {
-        throw "tar failed with code $LASTEXITCODE"
+# Pack with GNU tar (Git Bash) so modes are normalised for the marketplace:
+# top folder "container/", directories 755, files 644, owner root.
+# Windows' bsdtar cannot set modes, so it is not used here.
+$bash = Get-Command bash -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source
+if (-not $bash) {
+    # Not on PATH: derive it from the Git for Windows install (<root>\cmd\git.exe).
+    $git = Get-Command git -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source
+    if ($git) {
+        $root = Split-Path (Split-Path $git)
+        $bash = @("$root\usr\bin\bash.exe", "$root\bin\bash.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
     }
-} finally {
-    Pop-Location
+}
+if (-not $bash) {
+    throw "bash (Git for Windows) is required to build the archive with normalised permissions"
+}
+$packer = @'
+set -e
+export PATH="/usr/bin:$PATH"
+cd "$1"
+find container -type d | LC_ALL=C sort > .dirs
+find container -type f | LC_ALL=C sort > .files
+common="--force-local --no-recursion --owner=0 --group=0 --numeric-owner"
+tar $common --mode=755 -cf .pack.tar -T .dirs
+tar $common --mode=644 -rf .pack.tar -T .files
+bzip2 -c .pack.tar > "$2"
+'@
+$script = Join-Path $work 'pack.sh'
+[System.IO.File]::WriteAllText($script, ($packer -replace "`r`n", "`n") + "`n", (New-Object System.Text.UTF8Encoding $false))
+& $bash $script $work $out
+if ($LASTEXITCODE -ne 0) {
+    throw "archive packing failed with code $LASTEXITCODE"
 }
 
 Remove-Item -Recurse -Force $work
